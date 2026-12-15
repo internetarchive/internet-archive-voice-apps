@@ -1,5 +1,5 @@
 const loggerBuilder = require('debug');
-const hirestime = require('hirestime');
+const hirestime = require('hirestime').default;
 
 /**
  * Wrap logger to specific scope
