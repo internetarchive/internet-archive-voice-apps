@@ -14,7 +14,7 @@ describe('platform', () => {
     let res;
     let firestore;
     let functions, admin;
-    let configStub, adminInitStub;
+    let adminInitStub;
 
     before(function () {
       this.timeout(3000);
@@ -22,11 +22,13 @@ describe('platform', () => {
       admin = require('firebase-admin');
       adminInitStub = sinon.stub(admin, 'initializeApp');
       functions = require('firebase-functions');
-      configStub = sinon.stub(functions, 'config').returns(require('../../.runtimeconfig.json'));
+      // functions.config is a non-configurable getter, so sinon can't stub it;
+      // instead preset the cached value that config() returns.
+      functions.config.singleton = require('../../.runtimeconfig.json');
     });
 
     after(() => {
-      configStub.restore();
+      delete functions.config.singleton;
       adminInitStub.restore();
     });
 
@@ -84,7 +86,7 @@ describe('platform', () => {
 
         return wait()
           .then(() => {
-            expect(res.speech()).to.includes('Sorry, I\'m afraid I don\'t follow you.');
+            expect(res.speech()).to.includes('Sorry, I didn\'t get that. You can say help for examples.');
           });
       });
 
@@ -118,8 +120,8 @@ describe('platform', () => {
         return wait()
           .then(() => {
             expect(res.speech()).to.includes(
-              'We are currently experiencing some technical difficulties on the Archive server. ' +
-              'Please try again later or try saying something else.'
+              'We are experiencing technical difficulties on the Archive server. ' +
+              'Please try again in a bit, or try a different request.'
             );
           });
       });

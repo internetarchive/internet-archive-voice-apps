@@ -45,7 +45,7 @@ describe('platform', () => {
           );
       });
 
-      it('should NOT set shouldEndSession when playing audio (handlers-builder strips it)', () => {
+      it('should end session when we start playing the audio', () => {
         ask(handlerInput)({
           speech: [
             'Great choice!',
@@ -67,10 +67,9 @@ describe('platform', () => {
           ],
         });
 
-        // Per Amazon docs: "Do not include shouldEndSession if response includes AudioPlayer directives."
-        // The response builder should NOT call withShouldEndSession for AudioPlayer responses.
-        // The handlers-builder.js will strip shouldEndSession from the final response.
-        expect(handlerInput.responseBuilder.withShouldEndSession).to.not.have.been.called;
+        // shouldEndSession:true ends the session, but audio keeps playing
+        // and built-in playback intents (next, pause, ...) still reach the skill.
+        expect(handlerInput.responseBuilder.withShouldEndSession).to.have.been.calledWith(true);
       });
 
       it('should start playing audio file from passed url', () => {
