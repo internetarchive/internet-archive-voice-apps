@@ -26,7 +26,7 @@ function updateSourceCursor ({ app, playlist }, current) {
     ...playlist.getExtra(app),
     cursor: {
       ...playlist.getExtra(app).cursor,
-      current: current,
+      current,
     },
   });
 }

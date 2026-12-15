@@ -182,7 +182,7 @@ class AsyncAlbums extends DefaultFeeder {
             app,
             cursor,
             playlist,
-            current: current,
+            current,
           });
 
           return {

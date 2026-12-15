@@ -192,7 +192,7 @@ class SyncAlbum extends DefaultFeeder {
     return albumsProvider
       .fetchAlbumsByQuery(app, {
         ...slots,
-        limit: limit,
+        limit,
         page: randomPage,
         order: 'best',
       })
