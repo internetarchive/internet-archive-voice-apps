@@ -41,8 +41,7 @@ function fetchAlbumDetails (app, id, { retry = 0, delay = 1000 } = {}) {
       const json = res.data;
       return {
         id,
-        collections: _.uniq(json.metadata
-          .collection
+        collections: _.uniq(_.castArray(json.metadata.collection || [])
           .filter(c => !c.startsWith('fav-'))),
         creator: json.metadata.creator,
         year: extractYear(json.metadata),
