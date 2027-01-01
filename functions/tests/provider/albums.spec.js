@@ -56,6 +56,22 @@ describe('albums', () => {
   });
 
   describe('fetchAlbumDetails', () => {
+    it('keeps a single collection name intact', async () => {
+      const mock = new MockAdapter(albumsProvider.__get__('axios'));
+      mock.onGet().reply(200, { metadata: { collection: 'etree' }, files: [] });
+
+      const album = await albumsProvider.fetchAlbumDetails(app, 'album');
+      expect(album.collections).to.deep.equal(['etree']);
+    });
+
+    it('returns no collections when the field is missing', async () => {
+      const mock = new MockAdapter(albumsProvider.__get__('axios'));
+      mock.onGet().reply(200, { metadata: {}, files: [] });
+
+      const album = await albumsProvider.fetchAlbumDetails(app, 'album');
+      expect(album.collections).to.deep.equal([]);
+    });
+
     it('should return list of songs by album id', () => {
       const mock = new MockAdapter(albumsProvider.__get__('axios'));
       mock.onGet().reply(200, gratefulAlbum);
